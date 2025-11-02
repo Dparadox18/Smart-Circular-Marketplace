@@ -1,0 +1,210 @@
+.sell-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: radial-gradient(circle at top left, #d8f3ff, #8ec5fc, #b3ffab);
+  background-attachment: fixed;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+  color: #1e2a38;
+
+  /* ==== Header ==== */
+  .sell-header {
+    width: 100%;
+    padding: 1rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+
+      img {
+        width: 45px;
+        height: 45px;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+      }
+
+      h2 {
+        font-weight: 600;
+        color: #1e2a38;
+        letter-spacing: 0.5px;
+      }
+    }
+
+    .back-btn {
+      padding: 0.6rem 1.5rem;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #185a9d, #43cea2);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(24, 90, 157, 0.3);
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: linear-gradient(135deg, #43cea2, #185a9d);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 18px rgba(24, 90, 157, 0.35);
+      }
+    }
+  }
+
+  /* ==== Main Container ==== */
+  .sell-container {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 1rem;
+
+    .glass-card {
+      width: 90%;
+      max-width: 950px;
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(18px);
+      border-radius: 25px;
+      padding: 2.5rem 3rem;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      transition: all 0.4s ease;
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 45px rgba(0, 0, 0, 0.2);
+      }
+
+      h1 {
+        font-size: 2.4rem;
+        background: linear-gradient(90deg, #185a9d, #43cea2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      p {
+        margin-top: 0.6rem;
+        font-size: 1rem;
+        color: #2d3f50;
+      }
+
+      .sell-form {
+        margin-top: 2rem;
+
+        .form-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+          gap: 1.3rem;
+
+          input,
+          select {
+            padding: 0.9rem 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.8);
+            outline: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+
+            &:focus {
+              border-color: #43cea2;
+              box-shadow: 0 0 8px rgba(67, 206, 162, 0.5);
+            }
+          }
+        }
+
+        .predict-btn {
+          margin-top: 2.2rem;
+          padding: 0.9rem 2.5rem;
+          border: none;
+          border-radius: 12px;
+          background: linear-gradient(135deg, #43cea2, #185a9d);
+          color: white;
+          font-weight: 600;
+          font-size: 1rem;
+          cursor: pointer;
+          box-shadow: 0 5px 15px rgba(67, 206, 162, 0.3);
+          transition: all 0.3s ease;
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(67, 206, 162, 0.4);
+          }
+
+          &:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+          }
+        }
+      }
+
+      .error-text {
+        margin-top: 1rem;
+        color: #e63946;
+        font-weight: 500;
+      }
+
+      .prediction-box {
+        margin-top: 2rem;
+        background: rgba(255, 255, 255, 0.65);
+        border-radius: 20px;
+        padding: 1.5rem 2rem;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+
+        h3 {
+          color: #185a9d;
+          margin-bottom: 0.8rem;
+        }
+
+        p {
+          color: #16384c;
+          margin: 0.4rem 0;
+          font-size: 1rem;
+        }
+      }
+
+      .proceed-btn {
+        margin-top: 1.5rem;
+        padding: 0.9rem 2.5rem;
+        border: none;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #0f9b0f, #00b09b);
+        color: white;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        box-shadow: 0 4px 18px rgba(15, 155, 15, 0.3);
+        transition: all 0.3s ease;
+
+        &:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 6px 25px rgba(0, 176, 155, 0.4);
+        }
+      }
+    }
+  }
+
+  /* ==== Footer ==== */
+  .sell-footer {
+    width: 100%;
+    text-align: center;
+    padding: 1rem 0;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    font-size: 0.9rem;
+    color: #16384c;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+  }
+}

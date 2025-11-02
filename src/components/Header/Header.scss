@@ -1,0 +1,184 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 2rem;
+  background: linear-gradient(90deg, #1a7a41, #28b36b);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease-in-out;
+  animation: fadeSlide 0.8s ease forwards;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+
+  &:hover {
+    background: linear-gradient(90deg, #28b36b, #1a7a41);
+  }
+
+  /* --- Logo Section --- */
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+
+    img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.4));
+      transition: transform 0.5s ease, filter 0.5s ease;
+    }
+
+    img:hover {
+      transform: scale(1.1) rotate(6deg);
+      filter: drop-shadow(0 0 10px #fff);
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+      color: #fff;
+      position: relative;
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.25);
+      margin: 0;
+
+      &::after {
+        display: none;
+      }
+
+      &:hover::after {
+        left: 0;
+      }
+    }
+  }
+
+  /* --- Navigation --- */
+  &__nav {
+    ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+
+      li a {
+        text-decoration: none;
+        color: #fff;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+
+        &::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          bottom: -4px;
+          width: 0%;
+          height: 2px;
+          background: #ffe600;
+          transition: width 0.3s ease;
+        }
+
+        &:hover::after {
+          width: 100%;
+        }
+
+        &:hover {
+          color: #ffe600;
+          text-shadow: 0 0 8px rgba(255, 230, 0, 0.6);
+        }
+      }
+    }
+  }
+
+  /* --- Buttons --- */
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .login,
+    .signup {
+      background: transparent;
+      border: 1px solid #fff;
+      padding: 0.5rem 1.2rem;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s ease;
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      font-weight: 500;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.2);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.4s ease;
+        z-index: -1;
+      }
+
+      &:hover::before {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+
+      &:hover {
+        color: #1a7a41;
+        background: #fff;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+      }
+    }
+  }
+
+  /* --- Responsive --- */
+  @media (max-width: 768px) {
+    flex-wrap: wrap;
+
+    &__nav {
+      width: 100%;
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.4s ease;
+
+      ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 1rem 0;
+      }
+
+      &.open {
+        max-height: 250px;
+        animation: slideDown 0.6s ease forwards;
+      }
+    }
+  }
+}
+
+/* --- Animations --- */
+@keyframes fadeSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
