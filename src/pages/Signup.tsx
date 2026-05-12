@@ -1,9 +1,12 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/signup.scss";
+import TermsModal from "../components/TC/TermsModal";
 
 const Signup: React.FC = () => {
   const [userType, setUserType] = useState<"user" | "manufacturer">("user");
+  const [showTerms, setShowTerms] = useState(false);
+  const [termsAgreed, setTermsAgreed] = useState(false);
 
   return (
     <div className="signup-container">
@@ -46,16 +49,19 @@ const Signup: React.FC = () => {
           )}
 
           <div className="terms">
-            <input type="checkbox" id="terms" required />
+            <input type="checkbox" id="terms" checked={termsAgreed} readOnly />
             <label htmlFor="terms">
-              Read and Accepted{" "}
-              <a href="/terms" target="_blank" rel="noopener noreferrer">
+              I have read and accepted{" "}
+              <span
+                style={{ color: "#007bff", cursor: "pointer" }}
+                onClick={() => setShowTerms(true)}
+              >
                 Terms and Conditions
-              </a>
+              </span>
             </label>
           </div>
 
-          <button className="signup-btn" type="submit">
+          <button className="signup-btn" type="submit" disabled={!termsAgreed}>
             Register
           </button>
 
@@ -64,6 +70,13 @@ const Signup: React.FC = () => {
           </p>
         </form>
       </div>
+
+      <TermsModal
+        show={showTerms}
+        onClose={() => setShowTerms(false)}
+        onAgree={() => setTermsAgreed(true)}
+        mode="signup"
+      />
     </div>
   );
 };

@@ -8,7 +8,7 @@ class PredictRequest(BaseModel):
     ram: Optional[float]
     storage: Optional[float]
     storageType: Optional[str]
-    manufactureDate: Optional[str]  # ISO date string YYYY-MM-DD
+    manufactureDate: Optional[str]  
     condition: Optional[str]
     repairs: Optional[float]
     repairedParts: Optional[str]

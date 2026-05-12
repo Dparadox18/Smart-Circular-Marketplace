@@ -8,6 +8,7 @@ const SellItem: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [prediction, setPrediction] = useState<{ resale: string; expiryDate: string; expiryDays: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [showInfo, setShowInfo] = useState(false);
 
   const [form, setForm] = useState({
     brand: "",
@@ -19,7 +20,7 @@ const SellItem: React.FC = () => {
     manufactureDate: "",
     condition: "",
     repairs: "",
-    repairedParts: ""
+    repairedParts: "",
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -46,8 +47,8 @@ const SellItem: React.FC = () => {
           manufactureDate: form.manufactureDate,
           condition: form.condition,
           repairs: Number(form.repairs),
-          repairedParts: form.repairedParts || "None"
-        })
+          repairedParts: form.repairedParts || "None",
+        }),
       });
 
       if (!response.ok) throw new Error("Prediction request failed");
@@ -58,8 +59,14 @@ const SellItem: React.FC = () => {
       setPrediction({
         resale: data.resale_value,
         expiryDate: data.predicted_expiry_date,
-        expiryDays: data.predicted_expiry_days
+        expiryDays: data.predicted_expiry_days,
       });
+    } catch (err) {
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("Something went wrong");
+      }
     } finally {
       setLoading(false);
     }
@@ -75,7 +82,7 @@ const SellItem: React.FC = () => {
         transition={{ duration: 0.7 }}
       >
         <div className="logo" onClick={() => navigate("/landing")}>
-          <img src="/logo.png" alt="EcoMarket" />
+          <img src="/logo.png" alt="EcoCircle" />
           <h2>EcoMarket</h2>
         </div>
         <motion.button
@@ -140,12 +147,7 @@ const SellItem: React.FC = () => {
           </form>
 
           {error && (
-            <motion.p
-              className="error-text"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5 }}
-            >
+            <motion.p className="error-text" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
               {error}
             </motion.p>
           )}
@@ -159,14 +161,39 @@ const SellItem: React.FC = () => {
             >
               <h3>📈 Prediction Results</h3>
               <p>
-                <strong>Predicted Resale Value:</strong> {prediction.resale}
+                <strong>Predicted Resale Value:</strong> ₹{prediction.resale}
               </p>
               <p>
                 <strong>Expected Lifespan:</strong> {prediction.expiryDays} days
               </p>
-              <p>
+              <p className="expiry-with-info">
                 <strong>Predicted Expiry Date:</strong> {prediction.expiryDate}
+                <span className="info-icon" onClick={() => setShowInfo(!showInfo)}>ℹ️</span>
+                {showInfo && (
+                  <div className="info-popup">
+                    The expiry date refers to when software updates typically end and hardware becomes outdated.
+                  </div>
+                )}
               </p>
+
+              <motion.button
+                className="proceed-btn"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() =>
+                  navigate("/product-summary", {
+                    state: {
+                      resale: prediction.resale,
+                      expiryDate: prediction.expiryDate,
+                      brand: form.brand,
+                      model: form.model,
+                      condition: form.condition,
+                    },
+                  })
+                }
+              >
+                Proceed Ahead
+              </motion.button>
             </motion.div>
           )}
         </motion.div>

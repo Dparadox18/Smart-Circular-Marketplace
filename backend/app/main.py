@@ -11,7 +11,7 @@ app = FastAPI(title="EcoMarket AI Backend", version="2.0")
 # ===== Allow Frontend (React) Access =====
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # You can limit later to frontend URL
+    allow_origins=["*"], 
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -29,14 +29,15 @@ reference_date = pd.Timestamp("2025-10-12")
 try:
     resale_model = joblib.load(resale_model_path)
     expiry_model = joblib.load(expiry_model_path)
-    print("✅ Models loaded successfully.")
+    print(" Models loaded successfully.")
 except Exception as e:
-    print(f"❌ Failed to load models: {e}")
+    print(f" Failed to load models: {e}")
     resale_model = None
     expiry_model = None
 
 
 # ===== Helper: Preprocess Function (Colab-accurate) =====
+# ===== Preprocess Function =====
 def preprocess_input(input_dict, resale_model, expiry_model):
     df = pd.DataFrame([input_dict])
 
@@ -129,4 +130,4 @@ async def predict(req: PredictRequest):
 
 @app.get("/")
 def home():
-    return {"message": "EcoMarket Prediction API running 🚀"}
+    return {"message": "EcoMarket Prediction API running "}

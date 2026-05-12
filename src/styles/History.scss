@@ -1,0 +1,158 @@
+.history-page {
+  min-height: 100vh;
+  background: #f5f7fa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #333;
+
+  .sell-header {
+    width: 100%;
+    background: #ffffff;
+    padding: 1rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+
+      img {
+        width: 40px;
+        height: 40px;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+        color: #1b263b;
+      }
+    }
+
+    .back-btn {
+      background: #1b263b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 1.2rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s ease;
+
+      &:hover {
+        background: #0a192f;
+      }
+    }
+  }
+
+  .history-container {
+    width: 90%;
+    max-width: 1200px;
+    margin-top: 2rem;
+
+    .page-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1b263b;
+      margin-bottom: 1.5rem;
+    }
+
+    .empty {
+      text-align: center;
+      color: #888;
+      margin-top: 4rem;
+      font-size: 1.1rem;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .history-card {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-5px);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.7rem;
+
+        h2 {
+          font-size: 1.2rem;
+          color: #1b263b;
+        }
+
+        .status {
+          font-size: 0.9rem;
+          font-weight: 600;
+          padding: 0.3rem 0.8rem;
+          border-radius: 8px;
+
+          &.selling {
+            background: #d1e7dd;
+            color: #0f5132;
+          }
+
+          &.sold {
+            background: #f8d7da;
+            color: #842029;
+          }
+        }
+      }
+
+      p {
+        margin: 0.4rem 0;
+        color: #444;
+        font-size: 0.95rem;
+      }
+
+      .desc {
+        background: #f8f9fa;
+        padding: 0.6rem;
+        border-radius: 8px;
+        margin-top: 0.5rem;
+      }
+
+      .image-gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.8rem;
+
+        img {
+          width: 80px;
+          height: 80px;
+          border-radius: 8px;
+          object-fit: cover;
+          border: 2px solid #eee;
+        }
+      }
+    }
+  }
+
+  .sell-footer {
+    width: 100%;
+    background: #1b263b;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    margin-top: auto;
+  }
+}

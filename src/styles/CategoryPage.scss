@@ -1,0 +1,381 @@
+.landing-page {
+  font-family: "Poppins", sans-serif;
+  color: #222;
+  background-color: #f5f7f6;
+
+  /* ================= HEADER (EXACT COPY) ================= */
+  .landing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 100;
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      img {
+        width: 40px;
+      }
+
+      span {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #004d40;
+      }
+    }
+
+    .search-container {
+      display: flex;
+      align-items: center;
+      margin-right: 20px;
+      position: relative;
+
+      .search-icon {
+        font-size: 1.2rem;
+        color: #004d40;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+
+        &:hover {
+          transform: scale(1.2);
+        }
+      }
+
+      .search-input {
+        margin-left: 10px;
+        border: 1px solid #ccc;
+        border-radius: 20px;
+        padding: 5px 10px;
+        outline: none;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+      }
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+      margin-right: 20px;
+
+      .login-btn,
+      .signup-btn {
+        border: none;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .login-btn {
+        background: transparent;
+        color: #004d40;
+        border: 1px solid #004d40;
+
+        &:hover {
+          background: #004d40;
+          color: white;
+          transform: scale(1.05);
+        }
+      }
+
+      .signup-btn {
+        background: #004d40;
+        color: white;
+
+        &:hover {
+          background: #00796b;
+          transform: scale(1.05);
+        }
+      }
+    }
+
+    .hamburger-menu {
+      position: relative;
+
+      .hamburger {
+        width: 28px;
+        height: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+
+        span {
+          height: 3px;
+          width: 100%;
+          background: #004d40;
+          border-radius: 2px;
+          transition: all 0.3s ease;
+        }
+
+        &.open span:nth-child(1) {
+          transform: rotate(45deg) translateY(8px);
+        }
+
+        &.open span:nth-child(2) {
+          opacity: 0;
+        }
+
+        &.open span:nth-child(3) {
+          transform: rotate(-45deg) translateY(-8px);
+        }
+      }
+
+      .dropdown {
+        position: absolute;
+        top: 35px;
+        right: 0;
+        background: #ffffff;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        list-style: none;
+        padding: 10px 0;
+        width: 150px;
+        z-index: 200;
+        animation: fadeIn 0.3s ease;
+
+        li {
+          padding: 10px 15px;
+          cursor: pointer;
+          color: #004d40;
+          font-weight: 500;
+          transition: background 0.2s;
+
+          &:hover {
+            background: #e8f5e9;
+          }
+        }
+      }
+    }
+  }
+
+  /* ================= MAIN LAYOUT ================= */
+
+  .category-container {
+    display: flex;
+    gap: 30px;
+    padding: 40px 8%;
+  }
+
+  /* SIDEBAR */
+  .filter-panel {
+    width: 260px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    height: fit-content;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 100px;
+
+    h3 {
+      margin-bottom: 15px;
+      color: #004d40;
+    }
+
+    label {
+      font-size: 14px;
+      color: #555;
+    }
+
+    input {
+      width: 100%;
+      margin-top: 10px;
+    }
+  }
+
+  /* PRODUCTS */
+  .products-section {
+    flex: 1;
+  }
+
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+
+    h2 {
+      color: #004d40;
+      font-size: 1.8rem;
+    }
+  }
+
+  .bulk-btn {
+    background: #004d40;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+      background: #00796b;
+      transform: scale(1.05);
+    }
+  }
+
+  /* HORIZONTAL PRODUCT LIST */
+  .product-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .product-card {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    gap: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+
+    &:hover {
+      transform: translateX(5px);
+    }
+
+    img {
+      width: 120px;
+      height: 100px;
+      object-fit: contain;
+    }
+
+    .product-info {
+      flex: 1;
+
+      h3 {
+        margin-bottom: 5px;
+        color: #004d40;
+      }
+
+      p {
+        font-weight: bold;
+        color: #00796b;
+      }
+    }
+
+    button {
+      background: transparent;
+      border: 1px solid #004d40;
+      padding: 6px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+
+      &:hover {
+        background: #004d40;
+        color: white;
+      }
+    }
+  }
+
+  /* POPUP */
+  .popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .popup-box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    animation: fadeInUp 0.3s ease;
+
+    h3 {
+      margin-bottom: 15px;
+      color: #004d40;
+    }
+
+    input,
+    select {
+      width: 100%;
+      margin: 10px 0;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+  }
+
+  .popup-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+  }
+
+  /* ================= FOOTER (EXACT COPY) ================= */
+
+  .landing-footer {
+    padding: 40px 8%;
+    background: #004d40;
+    color: #fff;
+    text-align: center;
+
+    .footer-content {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+
+      div {
+        min-width: 200px;
+
+        h4 {
+          margin-bottom: 10px;
+        }
+
+        a {
+          display: block;
+          color: #e0f2f1;
+          text-decoration: none;
+          margin: 5px 0;
+
+          &:hover {
+            color: #fff;
+          }
+        }
+      }
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #00695c;
+      padding-top: 10px;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+/* ===== ANIMATIONS (SAME) ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

@@ -54,7 +54,7 @@ const LandingPage: React.FC = () => {
       <header className="landing-header">
         <div className="logo">
           <img src="/logo.png" alt="Logo" />
-          <span>EcoMarket</span>
+          <span>EcoCircle</span>
         </div>
 
         {/* Search Bar */}
@@ -133,7 +133,7 @@ const LandingPage: React.FC = () => {
         >
           <h4>EXCLUSIVE COLLECTION</h4>
           <h1>
-            PREMIUM CLOTHES & ACCESSORIES <br /> COLLECTION
+            PREMIUM ACCESSORIES <br /> COLLECTION
           </h1>
           <p>
             Level up your fashion experience with up to 50% off top-quality

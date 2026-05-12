@@ -1,0 +1,156 @@
+.landing-page.dashboard-page {
+  font-family: "Poppins", sans-serif;
+  background-color: #f5f7f6;
+}
+
+/* LAYOUT */
+.dashboard-container {
+  display: flex;
+  padding: 40px 8%;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+/* SIDEBAR (UPDATED) */
+.dashboard-sidebar {
+  width: 200px; /* smaller */
+  background: #004d40;
+  color: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+
+  position: sticky;   /* 🔥 makes it scroll with page */
+  top: 100px;         /* distance from header */
+
+  h3 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+  }
+
+  p {
+    font-size: 0.8rem;
+    margin-bottom: 15px;
+    opacity: 0.8;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+
+    li {
+      padding: 10px;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: rgba(255,255,255,0.2);
+        transform: translateX(5px);
+      }
+    }
+  }
+}
+
+/* CONTENT */
+.dashboard-content {
+  flex: 1;
+}
+
+/* KPI */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.kpi-box {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+
+  h4 {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #004d40;
+  }
+
+  &:hover {
+    transform: translateY(-6px) scale(1.03);
+  }
+}
+
+/* ANALYTICS */
+.analytics-section h2 {
+  margin-bottom: 20px;
+  color: #004d40;
+}
+
+.analytics-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.analytics-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+
+  h5 {
+    margin-bottom: 10px;
+    color: #555;
+  }
+
+  p {
+    font-weight: 600;
+    color: #00796b;
+  }
+}
+
+.analytics-card.highlight {
+  background: linear-gradient(135deg, #004d40, #00796b);
+  color: white;
+
+  p {
+    color: #fff;
+  }
+}
+
+/* CHARTS */
+.charts-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.chart-card {
+  background: white;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  height: 320px;
+  transition: 0.3s;
+
+  h3 {
+    margin-bottom: 10px;
+    color: #004d40;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}

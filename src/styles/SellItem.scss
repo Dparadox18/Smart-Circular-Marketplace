@@ -156,25 +156,107 @@
         font-weight: 500;
       }
 
+      /* ==== Prediction Results Box ==== */
       .prediction-box {
         margin-top: 2rem;
         background: rgba(255, 255, 255, 0.65);
         border-radius: 20px;
         padding: 1.5rem 2rem;
         box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
 
         h3 {
           color: #185a9d;
           margin-bottom: 0.8rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
         }
 
         p {
           color: #16384c;
           margin: 0.4rem 0;
           font-size: 1rem;
+          text-align: center;
+        }
+
+        /* Center aligned expiry info with icon */
+        .expiry-with-info {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          margin-top: 0.5rem;
+          position: relative;
+
+          .info-icon {
+            cursor: pointer;
+            font-size: 18px;
+            color: #185a9d;
+            background: #e0f4ff;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+
+            &:hover {
+              background: #43cea2;
+              color: white;
+              transform: scale(1.15);
+            }
+          }
+
+          .info-popup {
+            position: absolute;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(30, 30, 30, 0.92);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            width: 280px;
+            line-height: 1.4;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            z-index: 10;
+            animation: fadeIn 0.3s ease-in-out;
+
+            &::after {
+              content: "";
+              position: absolute;
+              top: -8px;
+              left: 50%;
+              transform: translateX(-50%);
+              border-width: 6px;
+              border-style: solid;
+              border-color: transparent transparent rgba(30, 30, 30, 0.92) transparent;
+            }
+          }
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(-5px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
         }
       }
 
+      /* ==== Proceed Button ==== */
       .proceed-btn {
         margin-top: 1.5rem;
         padding: 0.9rem 2.5rem;

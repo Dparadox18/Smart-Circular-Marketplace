@@ -1,0 +1,129 @@
+.terms-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.4s ease;
+}
+
+.terms-modal {
+  width: 440px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 25px;
+  color: #fff;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  position: relative;
+}
+
+.terms-modal::-webkit-scrollbar {
+  width: 8px;
+}
+.terms-modal::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00b4ff, #0077ff);
+  border-radius: 10px;
+}
+.terms-modal::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.terms-modal h2 {
+  text-align: center;
+  margin-bottom: 5px;
+  color: #00c4ff;
+  font-weight: 700;
+}
+
+.update-date {
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-bottom: 15px;
+}
+
+.terms-content {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #e0e0e0;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 5px;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.terms-content::-webkit-scrollbar {
+  width: 6px;
+}
+.terms-content::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 180, 255, 0.7);
+  border-radius: 8px;
+}
+
+.terms-content h3 {
+  color: #00e0ff;
+  margin-top: 15px;
+  font-size: 1rem;
+}
+
+.terms-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.accept-btn,
+.decline-btn,
+.ok-btn {
+  flex: 1;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.accept-btn {
+  background: linear-gradient(90deg, #00b4ff, #0077ff);
+  color: white;
+}
+.accept-btn:hover {
+  background: linear-gradient(90deg, #009be1, #0066cc);
+}
+
+.decline-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #eee;
+}
+.decline-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.ok-btn {
+  background: linear-gradient(90deg, #00b4ff, #0077ff);
+  color: white;
+  width: 60%;
+}
+.ok-btn:hover {
+  background: linear-gradient(90deg, #009be1, #0066cc);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

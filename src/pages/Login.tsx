@@ -1,10 +1,11 @@
-// src/pages/Login.jsx
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/login.scss";
+import TermsModal from "../components/TC/TermsModal";
 
 const Login = () => {
-  const [userType, setUserType] = useState("user"); // "user" or "manufacturer"
+  const [userType, setUserType] = useState("user");
+  const [showTerms, setShowTerms] = useState(false);
 
   return (
     <div className="login-container">
@@ -14,10 +15,7 @@ const Login = () => {
         <h2>Login</h2>
 
         <div className="toggle-buttons">
-          <button
-            className={userType === "user" ? "active" : ""}
-            onClick={() => setUserType("user")}
-          >
+          <button className={userType === "user" ? "active" : ""} onClick={() => setUserType("user")}>
             User
           </button>
           <button
@@ -45,7 +43,12 @@ const Login = () => {
             <label>
               <input type="checkbox" /> Remember me
             </label>
-            <a href="#">Forgot password?</a>
+            <span
+              style={{ color: "#007bff", cursor: "pointer" }}
+              onClick={() => setShowTerms(true)}
+            >
+              Terms & Conditions
+            </span>
           </div>
 
           <button className="login-btn">Login</button>
@@ -55,6 +58,8 @@ const Login = () => {
           </p>
         </div>
       </div>
+
+      <TermsModal show={showTerms} onClose={() => setShowTerms(false)} mode="login" />
     </div>
   );
 };
